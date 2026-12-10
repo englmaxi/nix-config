@@ -47,7 +47,7 @@ _: {
             "--clang-tidy"
             "--header-insertion=iwyu"
             "--completion-style=detailed"
-            "--function-arg-placeholders"
+            "--function-arg-placeholders=true"
             "--query-driver=${mkQueryDrivers ["gcc" "g++"]}"
           ];
         };

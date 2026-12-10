@@ -130,4 +130,13 @@
       options.desc = "[F]ormat [S]election";
     }
   ];
+  home.file.".clang-format".text = ''
+    BasedOnStyle: LLVM
+    AllowShortFunctionsOnASingleLine: Empty
+    ColumnLimit: 100
+    EnumTrailingComma: Insert
+    IndentWidth: 4
+    InsertBraces: true
+    InsertNewlineAtEOF: true
+  '';
 }
