@@ -15,6 +15,8 @@
   in {
     overlays = import ./overlays specialArgs;
 
+    templates = import ./templates;
+
     devShells = forAllSystems (
       system: let
         pkgs = nixpkgs.legacyPackages.${system};

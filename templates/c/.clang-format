@@ -1,0 +1,9 @@
+---
+BasedOnStyle: LLVM
+AllowShortFunctionsOnASingleLine: Empty
+ColumnLimit: 100
+EnumTrailingComma: Insert
+IndentWidth: 4
+InsertBraces: true
+InsertNewlineAtEOF: true
+
