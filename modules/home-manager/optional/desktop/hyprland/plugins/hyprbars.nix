@@ -45,14 +45,14 @@
       window_rule = [
         {
           match.workspace = "s[true]";
-          "hyprbars:no_bar" = true;
+          "hyprbars:no_bar" = "true";
         }
         {
           match = {
             float = true;
             pin = true;
           };
-          "hyprbars:no_bar" = true;
+          "hyprbars:no_bar" = "true";
         }
       ];
     };

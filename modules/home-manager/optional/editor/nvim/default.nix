@@ -12,6 +12,7 @@
   home.shellAliases.v = "nvim";
 
   programs.nixvim = {
+    nixpkgs.source = inputs.nixpkgs;
     enable = true;
     defaultEditor = true;
     viAlias = true;
