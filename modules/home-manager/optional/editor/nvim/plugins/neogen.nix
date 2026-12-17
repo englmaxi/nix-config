@@ -8,10 +8,10 @@ _: {
     };
     keymaps = [
       {
-        mode = "";
-        key = "<leader>dg";
+        mode = "n";
+        key = "<leader>cg";
         action = "<cmd>Neogen<cr>";
-        options.desc = "[D]ocumentation [G]enerate";
+        options.desc = "Generate documentation";
       }
     ];
   };

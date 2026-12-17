@@ -1,16 +1,6 @@
 _: {
   programs.nixvim = {
     lsp.inlayHints.enable = true;
-    diagnostic.settings = {
-      severity_sort = true;
-      virtual_text = {
-        current_line = false;
-        prefix = "󱓻 " ;
-      };
-      virtual_lines = {
-        current_line = true;
-      };
-    };
     plugins.lsp = {
       enable = true;
       servers = {
@@ -69,33 +59,35 @@ _: {
         bashls.enable = true;
         typos_lsp.enable = true;
       };
-      postConfig = ''
-        vim.diagnostic.config({
-          signs = {
-            text = {
-              [vim.diagnostic.severity.ERROR] = "",
-              [vim.diagnostic.severity.WARN] = "",
-              [vim.diagnostic.severity.INFO] = "󰋼",
-              [vim.diagnostic.severity.HINT] = "󰌵",
-            },
-          },
-        })
-      '';
       keymaps.lspBuf = {
-        # K = "hover";
-        gr = "references";
         gD = "declaration";
         gd = "definition";
-        gi = "implementation";
-        gt = "type_definition";
       };
     };
-    keymaps = [
-      {
-        action = ":LspClangdSwitchSourceHeader<CR>";
-        key = "<leader>th";
+    keymaps = let
+      code = key: cmd: desc: {
         mode = "n";
-        options.desc = "[T]oggle Source/[H]header";
+        key = "<leader>c${key}";
+        action = "<cmd>${cmd}<cr>";
+        options.desc = desc;
+      };
+    in [
+      (code "h" "LspClangdSwitchSourceHeader" "Switch between source and header")
+      (code "H" "vsplit<cr><cmd>LspClangdSwitchSourceHeader" "Switch source and header in vertical split")
+      (code "I" "LspClangdShowSymbolInfo" "Show Clang symbol information")
+      (code "L" "checkhealth vim.lsp" "Show LSP information")
+      (code "R" "lsp restart" "Restart language servers")
+      {
+        mode = "n";
+        key = "<leader>ti";
+        action.__raw = ''
+          function()
+            local hints = vim.lsp.inlay_hint
+            local filter = { bufnr = 0 }
+            hints.enable(not hints.is_enabled(filter), filter)
+          end
+        '';
+        options.desc = "Toggle inlay hints";
       }
     ];
   };

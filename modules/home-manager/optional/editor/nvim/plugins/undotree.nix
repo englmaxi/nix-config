@@ -7,8 +7,8 @@ _: {
       {
         mode = "n";
         key = "<leader>tu";
-        action = "<cmd>:UndotreeToggle<cr>";
-        options.desc = "[T]oggle [U]ndotree";
+        action = "<cmd>UndotreeToggle<cr>";
+        options.desc = "Toggle undo tree";
       }
     ];
   };

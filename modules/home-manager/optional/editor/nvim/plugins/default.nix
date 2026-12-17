@@ -26,7 +26,6 @@
     ./undotree.nix
     ./web-devicons.nix
     ./which-key.nix
-    ./yanky.nix
     ./yazi.nix
   ];
 }

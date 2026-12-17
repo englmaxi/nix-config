@@ -4,16 +4,16 @@ _: {
   };
   programs.nixvim.keymaps = [
     {
-      mode = "";
+      mode = "n";
       key = "<leader>--";
       action = "<cmd>Yazi toggle<CR>";
-      options.desc = "Open File Manager";
+      options.desc = "Resume Yazi";
     }
     {
-      mode = "";
+      mode = "n";
       key = "<leader>-.";
       action = "<cmd>Yazi<CR>";
-      options.desc = "Open File Manager in current directory";
+      options.desc = "Open Yazi at current file";
     }
   ];
 }

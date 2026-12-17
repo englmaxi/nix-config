@@ -10,57 +10,51 @@ _: {
     keymaps = [
       {
         mode = "n";
-        key = "<leader>da";
+        key = "<leader>ca";
         action = "<cmd>Lspsaga code_action<cr>";
-        options.desc = "[D]iagnostics: Open Code [A]ctions";
+        options.desc = "Show code actions";
       }
       {
         mode = "n";
         key = "K";
         action = "<cmd>Lspsaga hover_doc<cr>";
-        options.desc = "Hover Documentation";
+        options.desc = "Show hover documentation";
       }
       {
         mode = "n";
         key = "<leader>to";
         action = "<cmd>Lspsaga outline<cr>";
-        options.desc = "[T]oggle [O]utline";
+        options.desc = "Toggle outline";
       }
       {
         mode = "n";
-        key = "<leader>df";
+        key = "<leader>cf";
         action = "<cmd>Lspsaga finder<cr>";
-        options.desc = "[D]iagnostics: [F]inder";
+        options.desc = "Find definitions and references";
       }
       {
         mode = "n";
-        key = "<leader>dn";
-        action = "<cmd>Lspsaga diagnostic_jump_next<cr>";
-        options.desc = "[D]iagnostics: [N]ext Diagnostics";
-      }
-      {
-        mode = "n";
-        key = "<leader>dd";
+        key = "<leader>cd";
         action = "<cmd>Lspsaga peek_definition<cr>";
-        options.desc = "[D]iagnostics: [D]efenition";
+        options.desc = "Peek definition";
       }
       {
         mode = "n";
-        key = "<leader>dr";
+        key = "<leader>cr";
         action = "<cmd>Lspsaga rename<cr>";
-        options.desc = "[D]iagnostics: [R]ename";
+        options.desc = "Rename symbol";
       }
       {
         mode = "n";
-        key = "<leader>di";
+        key = "<leader>ci";
         action = "<cmd>Lspsaga incoming_calls<cr>";
-        options.desc = "[D]iagnostics: Hierarchy [I]ncoming";
+        options.desc = "Show incoming calls";
       }
       {
         mode = "n";
-        key = "<leader>do";
+        key = "<leader>co";
         action = "<cmd>Lspsaga outgoing_calls<cr>";
-        options.desc = "[D]iagnostics: Hierarchy [O]utgoing";
+        options.desc = "Show outgoing calls";
       }
     ];
   };

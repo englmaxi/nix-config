@@ -6,7 +6,23 @@
   programs.nixvim.plugins.mini = {
     enable = true;
     modules = {
-      ai.nlines.n_lines = 500;
+      ai.n_lines = 200;
+      # Use mini.ai's existing i/a prefixes and the Tree-sitter queries.
+      ai.custom_textobjects = let
+        object = name: {
+          __raw = ''
+            require('mini.ai').gen_spec.treesitter({ a = '@${name}.outer', i = '@${name}.inner' })
+          '';
+        };
+      in {
+        F = object "function";
+        c = object "class";
+        o = object "loop";
+        d = object "conditional";
+      };
+      pairs = {};
+      bufremove = {};
+      splitjoin.mappings.toggle = "gS";
       surround = {
         mappings = {
           add = "gsa";
@@ -15,7 +31,6 @@
           find_left = "gsF";
           highlight = "gsh";
           replace = "gsr";
-          update_n_lines = "gsn";
         };
       };
       move = {};

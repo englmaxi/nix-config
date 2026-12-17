@@ -13,20 +13,12 @@
         squeeze_blanks = {
           command = lib.getExe' pkgs.coreutils "cat";
         };
-        shellcheck = {
-          command = lib.getExe pkgs.shellcheck;
-        };
-        shellharden = {
-          command = lib.getExe pkgs.shellharden;
-        };
         shfmt = {
           command = lib.getExe pkgs.shfmt;
-          args = "-i=2";
+          args = ["-i" "2"];
         };
-        ruff = {
+        ruff_format = {
           command = lib.getExe pkgs.ruff;
-          args = "format";
-          stdin = false;
         };
         stylua = {
           command = lib.getExe pkgs.stylua;
@@ -49,9 +41,9 @@
       };
       formatters_by_ft = {
         nix = ["alejandra"];
-        bash = ["shellcheck" "shellharden" "shfmt"];
-        sh = ["shellcheck" "shellharden" "shfmt"];
-        python = ["ruff"];
+        bash = ["shfmt"];
+        sh = ["shfmt"];
+        python = ["ruff_format"];
         c = ["clang_format"];
         cpp = ["clang_format"];
         lua = ["stylua"];
@@ -71,63 +63,58 @@
   };
   programs.nixvim.keymaps = [
     {
-      mode = "";
+      mode = "n";
       key = "<leader>ff";
       action.__raw = ''
         function()
           require('conform').format { async = true, lsp_format = 'fallback' }
         end
       '';
-      options.desc = "[F]ormat buffer";
+      options.desc = "Format buffer";
     }
     {
-      mode = "";
+      mode = "n";
       key = "<leader>fc";
       action.__raw = ''
         function()
-          local hunks = require("gitsigns").get_hunks()
-          local format = require("conform").format
+          -- Start at the bottom so edits do not move the remaining hunks.
+          local hunks = require('gitsigns').get_hunks() or {}
           for i = #hunks, 1, -1 do
-            local hunk = hunks[i]
-            if hunk ~= nil and hunk.type ~= "delete" then
-              local start = hunk.added.start
-              local last = start + hunk.added.count
-              -- nvim_buf_get_lines uses zero-based indexing -> subtract from last
-              local last_hunk_line = vim.api.nvim_buf_get_lines(0, last - 2, last - 1, true)[1]
-              local range = { start = { start, 0 }, ["end"] = { last - 1, last_hunk_line:len() } }
-              format({ range = range })
+            local added = hunks[i].added
+            if added.count > 0 then
+              local last = added.start + added.count - 1
+              require('conform').format({ range = {
+                start = { added.start, 0 }, ['end'] = { last, #vim.fn.getline(last) },
+              } })
             end
           end
         end
       '';
-      options.desc = "[F]ormat [C]hanges";
+      options.desc = "Format changed lines";
     }
     {
-      mode = "v";
+      mode = "x";
       key = "<leader>fs";
       action.__raw = ''
         function()
-          local conform = require("conform")
-
-          local start_pos = vim.fn.getpos("'<")
-          local end_pos = vim.fn.getpos("'>")
-
-          local start_line = start_pos[2]
-          local start_col = start_pos[3] - 1
-          local end_line = end_pos[2]
-          local end_col = end_pos[3]
-
-          conform.format({
+          local mode = vim.fn.mode()
+          if mode == vim.keycode('<C-v>') then
+            return vim.notify('Select characters or lines to format', vim.log.levels.WARN)
+          end
+          -- Use the live selection and include the last byte for range formatters.
+          local region = vim.fn.getregionpos(vim.fn.getpos('v'), vim.fn.getpos('.'), { type = mode })
+          local first, last = region[1][1], region[#region][2]
+          require('conform').format({
             async = true,
-            lsp_format = "fallback",
+            lsp_format = 'fallback',
             range = {
-              start = { start_line, start_col },
-              ["end"] = { end_line, end_col },
+              start = { first[2], math.max(0, first[3] - 1) },
+              ['end'] = { last[2], last[3] },
             },
           })
         end
       '';
-      options.desc = "[F]ormat [S]election";
+      options.desc = "Format selection";
     }
   ];
   home.file.".clang-format".text = ''

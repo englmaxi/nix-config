@@ -1,52 +1,58 @@
 _: {
   programs.nixvim.plugins.telescope = {
     enable = true;
+    settings.defaults.mappings = let
+      scroll = {
+        "<C-Left>" = "preview_scrolling_left";
+        "<C-Right>" = "preview_scrolling_right";
+        "<M-Left>" = "results_scrolling_left";
+        "<M-Right>" = "results_scrolling_right";
+      };
+    in {
+      i = scroll;
+      n =
+        scroll
+        // {
+          "<S-Left>" = "move_to_top";
+          "<S-Right>" = "move_to_bottom";
+        };
+    };
     extensions.advanced-git-search = {
       enable = true;
       settings = {
         entry_default_author_or_date = "both";
       };
     };
-    keymaps = {
-      "<leader>sh" = {
-        action = "help_tags";
-        options.desc = "[S]earch [H]elp";
+    keymaps = let
+      picker = action: desc: {
+        inherit action;
+        options.desc = desc;
       };
-      "<leader>sk" = {
-        action = "keymaps";
-        options.desc = "[S]earch [K]eymaps";
-      };
-      "<leader>sf" = {
-        action = "git_files";
-        options.desc = "[S]earch [F]iles";
-      };
-      "<leader>sa" = {
-        action = "find_files";
-        options.desc = "[S]earch [A]ll files";
-      };
-      "<leader>sd" = {
-        action = "diagnostics";
-        options.desc = "[S]earch [D]iagnostics";
-      };
-      "<leader>sw" = {
-        action = "grep_string";
-        options.desc = "[S]earch current [W]ord";
-      };
-      "<leader>sg" = {
-        action = "live_grep";
-        options.desc = "[S]earch by [G]rep";
-      };
-      "<leader><leader>" = {
-        action = "buffers";
-        options.desc = "Find buffers";
-      };
-      "<leader>sl" = {
-        action = "advanced_git_search search_log_content_file";
-        options.desc = "[S]earch Git [L]og content";
-      };
+    in {
+      "<leader><leader>" = picker "buffers" "Find buffers";
+      "<leader>sa" = picker "find_files" "Find files";
+      "<leader>sc" = picker "commands" "Search commands";
+      "<leader>sd" = picker "diagnostics" "Search diagnostics";
+      "<leader>sf" = picker "git_files" "Find Git files";
+      "<leader>sg" = picker "live_grep" "Grep project";
+      "<leader>sh" = picker "help_tags" "Search help";
+      "<leader>sk" = picker "keymaps" "Search keymaps";
+      "<leader>sl" = picker "advanced_git_search search_log_content_file" "Search Git history for current file";
+      "<leader>s\"" = picker "registers" "Search registers";
+      "<leader>sr" = picker "resume" "Resume last search";
+      "<leader>sR" = picker "oldfiles" "Find recent files";
+      "<leader>ss" = picker "lsp_document_symbols" "Search document symbols";
+      "<leader>sS" = picker "lsp_dynamic_workspace_symbols" "Search workspace symbols";
+      "<leader>sw" = picker "grep_string" "Search for word under cursor";
     };
   };
   programs.nixvim.keymaps = [
+    {
+      mode = "n";
+      key = "<leader>st";
+      action = "<cmd>TodoTelescope<cr>";
+      options.desc = "Search TODO comments";
+    }
     {
       mode = "n";
       key = "<leader>/";
@@ -71,7 +77,7 @@ _: {
           })
         end
       '';
-      options.desc = "Fuzzily [S]earch in [/] open files";
+      options.desc = "Grep open files";
     }
     {
       mode = "n";
@@ -83,7 +89,7 @@ _: {
           })
         end
       '';
-      options.desc = "[S]earch in [.] current directory";
+      options.desc = "Find files in current buffer directory";
     }
   ];
 }

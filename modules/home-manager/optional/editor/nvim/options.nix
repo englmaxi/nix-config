@@ -34,7 +34,7 @@ _: {
       clipboard = "unnamedplus";
 
       updatetime = 250;
-      timeoutlen = 300;
+      timeoutlen = 500;
       ttimeoutlen = 0;
 
       splitright = true;

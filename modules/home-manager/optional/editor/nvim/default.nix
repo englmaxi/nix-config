@@ -1,6 +1,8 @@
 {inputs, ...}: {
   imports = [
     inputs.nixvim.homeModules.nixvim
+    ./autocmds.nix
+    ./diagnostics.nix
     ./keymap.nix
     ./options.nix
     ./style.nix
