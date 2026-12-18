@@ -1,4 +1,8 @@
-{lib, ...}: let
+{
+  lib,
+  pkgs,
+  ...
+}: let
   executable.__raw = ''
     function()
       local path = vim.fn.input('Path to executable: ', vim.fn.getcwd() .. '/', 'file')
@@ -30,7 +34,7 @@ in {
         enable = true;
         adapters = {
           executables.gdb = {
-            command = "gdb";
+            command = "${lib.getExe pkgs.gdb}";
             args = ["--interpreter=dap" "--eval-command" "set print pretty on"];
           };
         };

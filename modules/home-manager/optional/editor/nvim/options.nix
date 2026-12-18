@@ -8,6 +8,7 @@ _: {
       wrap = false;
       breakindent = true;
       scrolloff = 3;
+      scrolloffpad = 1;
       sidescrolloff = 10;
 
       tabstop = 4;
@@ -15,7 +16,6 @@ _: {
       softtabstop = 4;
       expandtab = true;
       smartindent = true;
-      autoindent = true;
 
       ignorecase = true;
       smartcase = true;
@@ -23,11 +23,9 @@ _: {
       signcolumn = "yes";
       colorcolumn = "80";
 
-      undodir.__raw = "vim.fs.normalize('~/.undodir')";
+      undodir = "~/.undodir";
       undofile = true;
-      backup = false;
       writebackup = false;
-      autowrite = false;
 
       mouse = "a";
       showmode = false;
@@ -39,6 +37,7 @@ _: {
 
       splitright = true;
       splitbelow = true;
+      switchbuf = "useopen,uselast";
 
       list = true;
       listchars = {

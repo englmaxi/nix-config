@@ -3,12 +3,8 @@ _: {
     autoGroups.EditorDefaults.clear = true;
     autoCmd = map (cmd: cmd // {group = "EditorDefaults";}) [
       {
-        event = "TextYankPost";
-        callback.__raw = "function() vim.hl.on_yank({ timeout = 150 }) end";
-      }
-      {
-        event = ["FocusGained" "TermClose" "TermLeave"];
-        command = "checktime";
+        event = ["TextYankPost" "TextPutPost"];
+        command = "lua vim.hl.hl_op()";
       }
       {
         event = "BufReadPost";

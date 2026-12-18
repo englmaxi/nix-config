@@ -8,7 +8,10 @@ _: {
         prefix = "󱓻 ";
         source = "if_many";
       };
-      virtual_lines.current_line = true;
+      virtual_lines = {
+        current_line = true;
+        overflow = "wrap";
+      };
       signs.text = ["" "" "󰋼" "󰌵"];
     };
 

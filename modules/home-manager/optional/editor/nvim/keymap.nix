@@ -38,7 +38,7 @@ _: {
     in
       # Mode switching
       km "i" "jj" "<Esc>" "Enter Normal mode"
-      ++ km "n" "<Esc>" "<cmd>nohlsearch<CR>" "Clear search highlights"
+      ++ km "n" "<Esc>" ''<cmd>nohlsearch | call nvim_buf_clear_namespace(0, nvim_create_namespace("nvim.multicursor"), 0, -1)<CR>'' "Clear search highlights and extra cursors"
       ++ km "t" "<Esc><Esc>" "<C-\\><C-n>" "Enter Normal mode"
       # Navigation and editing
       ++ km "n" "<C-d>" "<C-d>zz" "Scroll down and center"
@@ -75,14 +75,13 @@ _: {
       ++ km "n" "<leader>bd" "<cmd>lua MiniBufremove.delete()<CR>" "Delete buffer"
       ++ km "n" "<leader>bD" "<cmd>lua MiniBufremove.delete(0, true)<CR>" "Force delete buffer"
       ++ km "n" "<leader>bn" "<cmd>enew<CR>" "New buffer"
-      # Build and quickfix
-      ++ km "n" "<leader>qb" "<cmd>wall<CR><cmd>make<CR><cmd>cwindow<CR>" "Build project"
-      ++ km "n" "<leader>qq" "<cmd>cc<CR>" "Jump to current quickfix entry"
-      ++ km "n" "<leader>qf" "<cmd>copen<CR>" "Open quickfix list"
-      ++ km "n" "<leader>qc" "<cmd>cclose<CR>" "Close quickfix list"
-      # Location list
-      ++ km "n" "<leader>ll" "<cmd>if !empty(getloclist(0)) | lopen | endif<CR>" "Show nonempty location list"
-      ++ km "n" "<leader>lc" "<cmd>lclose<CR>" "Close location list"
+      # Build, quickfix and location lists
+      ++ km "n" "<leader>lb" "<cmd>wall<CR><cmd>make<CR><cmd>cwindow<CR>" "Build project"
+      ++ km "n" "<leader>lc" "<cmd>cc<CR>" "Jump to current quickfix entry"
+      ++ km "n" "<leader>lq" "<cmd>copen<CR>" "Open quickfix list"
+      ++ km "n" "<leader>lQ" "<cmd>cclose<CR>" "Close quickfix list"
+      ++ km "n" "<leader>ll" "<cmd>lopen<CR>" "Open location list"
+      ++ km "n" "<leader>lL" "<cmd>lclose<CR>" "Close location list"
       # Arrow aliases for folds and horizontal scrolling
       ++ km ["n" "x" "o"] "z<Down>" "zj" "Go to next fold start"
       ++ km ["n" "x" "o"] "z<Up>" "zk" "Go to previous fold end"

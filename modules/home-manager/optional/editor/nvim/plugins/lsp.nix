@@ -74,7 +74,6 @@ _: {
     in [
       (code "h" "LspClangdSwitchSourceHeader" "Switch between source and header")
       (code "H" "vsplit<cr><cmd>LspClangdSwitchSourceHeader" "Switch source and header in vertical split")
-      (code "I" "LspClangdShowSymbolInfo" "Show Clang symbol information")
       (code "L" "checkhealth vim.lsp" "Show LSP information")
       (code "R" "lsp restart" "Restart language servers")
       {
