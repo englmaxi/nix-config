@@ -14,6 +14,7 @@
     ./user-dirs.nix
     ./yazi.nix
     ./fish.nix
+    ./nh.nix
   ];
 
   home.packages = with pkgs; [

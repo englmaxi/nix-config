@@ -37,6 +37,7 @@ in {
         ];
         defaultKey = "id_rsa";
       };
+      nh.flake = "/home/${userName}/git/nix-config";
     };
     optional = {
       sops = {

@@ -2,7 +2,10 @@ _: {
   programs.nixvim.plugins.gitblame = {
     enable = true;
     settings = {
-      virtual_text_column = 80;
+      set_extmark_options = {
+        virt_text_pos = "eol_right_align";
+        hl_mode = "combine";
+      };
       date_format = "%r • %d %b %Y • %H:%M";
     };
   };

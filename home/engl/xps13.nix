@@ -32,6 +32,7 @@ in {
         createDirs = true;
         shortNames = true;
       };
+      nh.flake = "/home/${userName}/git/nix-config";
     };
     optional.desktop.hyprland = let
       mainMonitor = "eDP-1";
