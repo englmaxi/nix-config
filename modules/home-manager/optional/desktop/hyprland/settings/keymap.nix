@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  pkgs,
   ...
 }: let
   inherit (lib) concatLists genList concatStringsSep;
@@ -248,7 +249,10 @@
         withoutMod = "XF86AudioPrev";
         cmd = ''hl.dsp.exec_cmd("playerctl previous")'';
       }
-
+      {
+        withoutMod = "XF86MonBrightnessDown + XF86MonBrightnessUp";
+        cmd = ''hl.dsp.exec_cmd("toggle-keyboard")'';
+      }
       {
         withoutMod = "XF86MonBrightnessDown";
         cmd = ''hl.dsp.exec_cmd("brightnessctl set 5%-")'';
@@ -307,6 +311,13 @@
     }
   ];
 
+  deviceCfgs = [
+    {
+      name = "at-translated-set-2-keyboard";
+      kb_options = "caps:swapescape";
+    }
+  ];
+
   cfg = config.modules.home-manager.optional.desktop.hyprland;
 in {
   wayland.windowManager.hyprland.settings = {
@@ -328,5 +339,36 @@ in {
       kb_layout = cfg.keyMap;
       touchpad.natural_scroll = true;
     };
+
+    device = deviceCfgs;
   };
+
+  home.packages = [
+    (pkgs.writeShellScriptBin "toggle-keyboard" ''
+      set -euo pipefail
+
+      readonly STATUS_FILE="''${XDG_RUNTIME_DIR:?XDG_RUNTIME_DIR is not set}/keyboard.status"
+      readonly DEVICE="at-translated-set-2-keyboard"
+
+      enable_keyboard() {
+        hyprctl eval "hl.device({name = \"$DEVICE\", enabled = true})" >/dev/null
+        printf 'true\n' > "$STATUS_FILE"
+        dunstify -a "Hyprland" -u normal "Laptop keyboard enabled"
+      }
+
+      disable_keyboard() {
+        hyprctl eval "hl.device({name = \"$DEVICE\", enabled = false})" >/dev/null
+        printf 'false\n' > "$STATUS_FILE"
+        dunstify -a "Hyprland" -u normal "Laptop keyboard disabled"
+      }
+
+      if [[ ! -f "$STATUS_FILE" ]]; then
+        enable_keyboard
+      elif [[ "$(<"$STATUS_FILE")" == "true" ]]; then
+        disable_keyboard
+      else
+        enable_keyboard
+      fi
+    '')
+  ];
 }

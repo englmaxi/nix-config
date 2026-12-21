@@ -20,7 +20,6 @@ in {
     ../../modules/nixos/optional/podman.nix
     ../../modules/nixos/optional/theme
     ../../modules/nixos/optional/yubikey.nix
-    ../../modules/nixos/optional/xremap.nix
 
     # users
     ../../modules/nixos/user/engl

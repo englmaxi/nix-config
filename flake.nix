@@ -99,8 +99,5 @@
 
     tuigreet.url = "github:tuigreet/tuigreet";
     tuigreet.inputs.nixpkgs.follows = "nixpkgs";
-
-    xremap.url = "github:xremap/nix-flake";
-    xremap.inputs.nixpkgs.follows = "nixpkgs";
   };
 }
