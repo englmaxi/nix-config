@@ -59,6 +59,15 @@
         cmd = ''hl.dsp.focus({workspace = "m+1"})'';
       })
       (bind {
+        withMod = "CTRL + LEFT";
+        cmd = ''hl.dsp.focus({workspace = "m-1"})'';
+      })
+      (bind {
+        withMod = "CTRL + RIGHT";
+        cmd = ''hl.dsp.focus({workspace = "m+1"})'';
+      })
+
+      (bind {
         withMod = "ALT_L + TAB";
         cmd = ''hl.dsp.focus({workspace = "empty"})'';
       })
