@@ -22,9 +22,9 @@ in {
 
       _Usage_:
 
-      - `cmake -B build`
+      - `cmake --preset debug`
 
-      - `cmake --build build`
+      - `cmake --build --preset debug`
     '';
   };
 }

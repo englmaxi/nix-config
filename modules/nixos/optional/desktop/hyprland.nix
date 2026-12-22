@@ -48,9 +48,9 @@
         alsa.support32Bit = true;
         pulse.enable = true;
       };
-      udev.extraRules = ''        # allow executing light without sudo
-             ACTION=="add", SUBSYSTEM=="backlight", KERNEL=="intel_backlight", MODE="0666", RUN+="${pkgs.coreutils}/bin/chmod a+w /sys/class/backlight/%k/brightness"
-      '';
+      udev.extraRules = ''
+        ACTION=="add", SUBSYSTEM=="backlight", KERNEL=="intel_backlight", MODE="0666", RUN+="${pkgs.coreutils}/bin/chmod a+w /sys/class/backlight/%k/brightness"
+      ''; # allow executing light without sudo
 
       greetd = let
         cmd = "uwsm start hyprland.desktop";

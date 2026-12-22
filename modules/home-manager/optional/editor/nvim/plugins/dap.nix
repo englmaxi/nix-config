@@ -25,7 +25,7 @@ in {
           virtual_text.enabled = true;
           auto_toggle = true;
           winbar = {
-            sections = ["watches" "scopes" "exceptions" "breakpoints" "threads" "repl" "disassembly"];
+            sections = ["console" "watches" "scopes" "exceptions" "breakpoints" "threads" "repl" "disassembly"];
             controls.enabled = true;
           };
         };
@@ -33,15 +33,29 @@ in {
       dap = {
         enable = true;
         adapters = {
-          executables.gdb = {
-            command = "${lib.getExe pkgs.gdb}";
-            args = ["--interpreter=dap" "--eval-command" "set print pretty on"];
+          executables = {
+            gdb = {
+              command = "${lib.getExe pkgs.gdb}";
+              args = ["--interpreter=dap" "--eval-command" "set print pretty on"];
+            };
+            codelldb = {
+              command = "${pkgs.vscode-extensions.vadimcn.vscode-lldb}/share/vscode/extensions/vadimcn.vscode-lldb/adapter/codelldb";
+            };
           };
         };
         configurations = {
           c = [
             {
-              name = "Launch";
+              name = "Launch (CodeLLDB)";
+              type = "codelldb";
+              request = "launch";
+              program = executable;
+              cwd = "\${workspaceFolder}";
+              stopOnEntry = false;
+              initCommands = ["breakpoint set --name main"];
+            }
+            {
+              name = "Launch (GDB)";
               type = "gdb";
               request = "launch";
               program = executable;
@@ -49,7 +63,7 @@ in {
               stopAtBeginningOfMainSubprogram = true;
             }
             {
-              name = "Select and attach to process";
+              name = "Select and attach to process (GDB)";
               type = "gdb";
               request = "attach";
               program = executable;
@@ -62,10 +76,10 @@ in {
               cwd = "\${workspaceFolder}";
             }
             {
-              name = "Attach to gdbserver :1234";
+              name = "Attach to gdbserver :2331";
               type = "gdb";
               request = "attach";
-              target = "localhost:1234";
+              target = "localhost:2331";
               program = executable;
               cwd = "\${workspaceFolder}";
             }
@@ -118,5 +132,74 @@ in {
         (bind "<leader>dw" "require('dap-view').add_expr" "Watch expression under cursor")
         (dap "<leader>dx" "clear_breakpoints" "Clear all breakpoints")
       ];
+
+    extraFiles."lua/helpers/dap.lua".text = ''
+      local M = {}
+
+      function M.has_qf_errors()
+        local errors = vim.tbl_filter(function(item)
+          if item.valid ~= 1 then
+            return false
+          end
+          local t = (item.type or ""):lower()
+          if t == "w" or t == "i" or t == "n" then
+            return false
+          end
+          if item.text:match("^%s*warning:") or item.text:match("^%s*note:") then
+            return false
+          end
+          return true
+        end, vim.fn.getqflist())
+
+        return #errors > 0
+      end
+
+      function M.add_cmake_target(exe_path, exe_name, opts)
+        if type(exe_name) == "table" then
+          opts = exe_name
+          exe_name = nil
+        end
+        opts = opts or {}
+
+        local ok, dap = pcall(require, "dap")
+        if not ok then
+          return
+        end
+
+        dap.configurations.c = dap.configurations.c or {}
+
+        local label = exe_name and ("Build & Launch (" .. exe_name .. ")") or "Build & Launch"
+
+        table.insert(dap.configurations.c, 1, vim.tbl_extend("force", {
+          name = label,
+          type = "codelldb",
+          request = "launch",
+          program = function()
+            vim.cmd("silent! wall")
+            vim.cmd("silent make")
+            vim.cmd("cwindow")
+
+            if M.has_qf_errors() then
+              return dap.ABORT
+            end
+
+            if exe_name and exe_name ~= "" then
+              local exe = vim.fn.getcwd() .. exe_path .. exe_name
+              if vim.fn.executable(exe) == 1 then
+                return exe
+              end
+            end
+
+            local picked = vim.fn.input("Path to executable: ", vim.fn.getcwd() .. exe_path, "file")
+            return picked ~= "" and picked or dap.ABORT
+          end,
+          cwd = "''${workspaceFolder}",
+          stopOnEntry = false,
+          initCommands = { "breakpoint set --name main" },
+        }, opts))
+      end
+
+      return M
+    '';
   };
 }

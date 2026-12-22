@@ -29,10 +29,12 @@
         cmake
         pkg-config
         clang-tools
+        ninja
       ];
     in {
       devShells.default = pkgs.mkShell {
         inherit buildInputs nativeBuildInputs;
+        hardeningDisable = ["fortify"];
       };
 
       packages.default = pkgs.stdenv.mkDerivation {
