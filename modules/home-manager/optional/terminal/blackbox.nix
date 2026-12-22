@@ -11,10 +11,12 @@
       terminal-bell = false;
       theme-dark = "stylix-base16";
       pretty = false;
-      terminal-padding = with lib.hm.gvariant; let
-        p = mkUint32 18;
-      in
-        mkTuple [p p p p];
+      terminal-padding =
+        with lib.hm.gvariant;
+        let
+          p = mkUint32 18;
+        in
+          mkTuple [p p p p];
       font = let
         inherit
           (config.stylix.fonts)

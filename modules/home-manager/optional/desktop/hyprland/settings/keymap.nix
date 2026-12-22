@@ -372,7 +372,7 @@ in {
       }
 
       if [[ ! -f "$STATUS_FILE" ]]; then
-        enable_keyboard
+        disable_keyboard
       elif [[ "$(<"$STATUS_FILE")" == "true" ]]; then
         disable_keyboard
       else

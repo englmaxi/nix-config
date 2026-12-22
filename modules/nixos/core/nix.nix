@@ -1,7 +1,23 @@
-{outputs, ...}: {
+{
+  outputs,
+  pkgs,
+  ...
+}: {
   nixpkgs = {
     config.allowUnfree = true;
-    overlays = builtins.attrValues outputs.overlays;
+    overlays =
+      builtins.attrValues outputs.overlays
+      ++ [
+        (final: prev: {
+          inherit
+            (prev.lixPackageSets.stable)
+            nixpkgs-review
+            nix-eval-jobs
+            nix-fast-build
+            colmena
+            ;
+        })
+      ];
   };
 
   nix = {
@@ -18,6 +34,8 @@
         "hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc="
       ];
     };
+
+    package = pkgs.lixPackageSets.stable.lix;
 
     gc = {
       automatic = false;
