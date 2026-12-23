@@ -30,7 +30,7 @@ _: {
       };
     in {
       "<leader><leader>" = picker "buffers" "Find buffers";
-      "<leader>sa" = picker "find_files" "Find files";
+      "<leader>sa" = picker "find_files hidden=true no_ignore=true" "Find files";
       "<leader>sc" = picker "commands" "Search commands";
       "<leader>sd" = picker "diagnostics" "Search diagnostics";
       "<leader>sf" = picker "git_files" "Find Git files";

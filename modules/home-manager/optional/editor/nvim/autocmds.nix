@@ -24,6 +24,16 @@ _: {
         pattern = ["help" "man" "qf" "checkhealth" "lspinfo" "notify"];
         command = "if empty(maparg('q', 'n')) | nnoremap <buffer> <silent> q <cmd>close<cr>| endif";
       }
+      {
+        event = ["FileType"];
+        pattern = ["nix"];
+        callback.__raw = ''
+          function()
+            vim.opt_local.foldenable = false
+            vim.opt_local.foldcolumn = "0"
+          end
+        '';
+      }
     ];
   };
 }

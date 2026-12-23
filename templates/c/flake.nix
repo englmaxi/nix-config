@@ -31,10 +31,22 @@
         clang-tools
         ninja
       ];
+
+      manPackages = with pkgs; [
+        man-pages
+        man-pages-posix
+        glibcInfo
+      ];
     in {
       devShells.default = pkgs.mkShell {
         inherit buildInputs nativeBuildInputs;
         hardeningDisable = ["fortify"];
+
+        packages = manPackages;
+
+        shellHook = ''
+          export MANPATH="${pkgs.lib.makeSearchPath "share/man" manPackages}:''${MANPATH:-}"
+        '';
       };
 
       packages.default = pkgs.stdenv.mkDerivation {

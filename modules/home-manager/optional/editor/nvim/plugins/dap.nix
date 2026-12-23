@@ -177,9 +177,9 @@ in {
           program = function()
             vim.cmd("silent! wall")
             vim.cmd("silent make")
-            vim.cmd("cwindow")
 
             if M.has_qf_errors() then
+              vim.cmd("cwindow")
               return dap.ABORT
             end
 

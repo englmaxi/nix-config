@@ -11,8 +11,41 @@ _: {
       virtual_lines = {
         current_line = true;
         overflow = "wrap";
+        format.__raw = ''
+          function(diagnostic)
+            local win = vim.api.nvim_get_current_win()
+            local wininfo = vim.fn.getwininfo(win)[1]
+            local text_width = vim.api.nvim_win_get_width(win) - (wininfo and wininfo.textoff or 0)
+            local max_width = math.max(20, text_width - diagnostic.col - 8)
+
+            local msg = diagnostic.code
+                and string.format("%s: %s", diagnostic.code, diagnostic.message)
+              or diagnostic.message
+
+            local lines = {}
+            for paragraph in msg:gmatch("([^\n]+)") do
+              local current = ""
+              for word in paragraph:gmatch("%S+") do
+                if current == "" then
+                  current = word
+                elseif vim.fn.strdisplaywidth(current .. " " .. word) <= max_width then
+                  current = current .. " " .. word
+                else
+                  table.insert(lines, current)
+                  current = word
+                end
+              end
+              if current ~= "" then
+                table.insert(lines, current)
+              end
+            end
+
+            return table.concat(lines, "\n")
+          end
+        '';
       };
-      signs.text = ["" "" "󰋼" "󰌵"];
+      signs = false;
+      # signs.text = ["" "" "󰋼" "󰌵"];
     };
 
     keymaps = let

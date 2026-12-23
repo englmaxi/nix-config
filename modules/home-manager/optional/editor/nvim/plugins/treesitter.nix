@@ -16,7 +16,6 @@
       treesitter-context.enable = true;
       treesitter-textobjects.enable = true;
     };
-    opts.foldlevel = 99;
 
     keymaps = let
       textobject = mode: key: module: method: capture: desc: {
