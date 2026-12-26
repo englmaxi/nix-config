@@ -3,11 +3,7 @@ _: {
     diagnostic.settings = {
       severity_sort = true;
       float.source = true;
-      virtual_text = {
-        current_line = false;
-        prefix = "󱓻 ";
-        source = "if_many";
-      };
+      virtual_text = false;
       virtual_lines = {
         current_line = true;
         overflow = "wrap";
@@ -45,7 +41,6 @@ _: {
         '';
       };
       signs = false;
-      # signs.text = ["" "" "󰋼" "󰌵"];
     };
 
     keymaps = let

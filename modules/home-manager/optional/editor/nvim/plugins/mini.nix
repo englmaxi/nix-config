@@ -20,6 +20,9 @@
         o = object "loop";
         d = object "conditional";
       };
+      tabline = {
+        show_icons = true;
+      };
       pairs = {};
       bufremove = {};
       splitjoin.mappings.toggle = "gS";
@@ -59,7 +62,13 @@
         items = [
           {
             name = "Search files";
-            action = "Telescope find_files";
+            action.__raw = ''
+              function()
+                if not pcall(require("telescope.builtin").git_files, {recursive_submodules = true}) then
+                  require("telescope.builtin").find_files()
+                end
+              end
+            '';
             section = "Files";
           }
           {

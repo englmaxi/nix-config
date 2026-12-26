@@ -95,6 +95,17 @@ _: {
       # Window options
       ++ km "n" "<leader>tw" "<cmd>setlocal wrap!<CR>" "Toggle line wrapping"
       ++ km "n" "<leader>tn" "<cmd>setlocal relativenumber!<CR>" "Toggle relative numbers"
-      ++ km "n" "<leader>tl" "<cmd>setlocal list!<CR>" "Toggle whitespace characters";
+      ++ km "n" "<leader>tl" "<cmd>setlocal list!<CR>" "Toggle whitespace characters"
+      ++ km "n" "<leader>tf" {
+        __raw = ''
+          function()
+            if vim.wo.foldcolumn == "0" then
+              vim.wo.foldcolumn = "1"
+            else
+              vim.wo.foldcolumn = "0"
+            end
+          end
+        '';
+      } "Toggle fold column";
   };
 }

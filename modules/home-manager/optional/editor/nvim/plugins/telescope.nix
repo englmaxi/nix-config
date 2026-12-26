@@ -1,21 +1,23 @@
 _: {
   programs.nixvim.plugins.telescope = {
     enable = true;
-    settings.defaults.mappings = let
-      scroll = {
-        "<C-Left>" = "preview_scrolling_left";
-        "<C-Right>" = "preview_scrolling_right";
-        "<M-Left>" = "results_scrolling_left";
-        "<M-Right>" = "results_scrolling_right";
-      };
-    in {
-      i = scroll;
-      n =
-        scroll
-        // {
-          "<S-Left>" = "move_to_top";
-          "<S-Right>" = "move_to_bottom";
+    settings = {
+      defaults.mappings = let
+        scroll = {
+          "<C-Left>" = "preview_scrolling_left";
+          "<C-Right>" = "preview_scrolling_right";
+          "<M-Left>" = "results_scrolling_left";
+          "<M-Right>" = "results_scrolling_right";
         };
+      in {
+        i = scroll;
+        n =
+          scroll
+          // {
+            "<S-Left>" = "move_to_top";
+            "<S-Right>" = "move_to_bottom";
+          };
+      };
     };
     extensions.advanced-git-search = {
       enable = true;
@@ -33,11 +35,11 @@ _: {
       "<leader>sa" = picker "find_files hidden=true no_ignore=true" "Find files";
       "<leader>sc" = picker "commands" "Search commands";
       "<leader>sd" = picker "diagnostics" "Search diagnostics";
-      "<leader>sf" = picker "git_files" "Find Git files";
       "<leader>sg" = picker "live_grep" "Grep project";
       "<leader>sh" = picker "help_tags" "Search help";
       "<leader>sk" = picker "keymaps" "Search keymaps";
       "<leader>sl" = picker "advanced_git_search search_log_content_file" "Search Git history for current file";
+      "<leader>sm" = picker "man_pages" "Search man pages";
       "<leader>s\"" = picker "registers" "Search registers";
       "<leader>sr" = picker "resume" "Resume last search";
       "<leader>sR" = picker "oldfiles" "Find recent files";
@@ -52,6 +54,18 @@ _: {
       key = "<leader>st";
       action = "<cmd>TodoTelescope<cr>";
       options.desc = "Search TODO comments";
+    }
+    {
+      mode = "n";
+      key = "<leader>sf";
+      action.__raw = ''
+        function()
+          if not pcall(require("telescope.builtin").git_files, {recursive_submodules = true}) then
+            require("telescope.builtin").find_files()
+          end
+        end
+      '';
+      options.desc = "Search project files";
     }
     {
       mode = "n";

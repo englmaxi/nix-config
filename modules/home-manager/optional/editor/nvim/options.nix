@@ -27,6 +27,8 @@ _: {
       writebackup = false;
 
       mouse = "a";
+      smoothscroll = true;
+      mousescroll = "ver:1,hor:1";
       showmode = false;
       clipboard = "unnamedplus";
 
@@ -54,7 +56,7 @@ _: {
       foldlevel = 99;
       foldlevelstart = 4;
       foldnestmax = 99;
-      foldcolumn = "1";
+      foldcolumn = "0";
       foldtext = "v:lua.require('helpers.folds').custom_foldtext()";
       statuscolumn = "%s%C %l ";
       fillchars = {

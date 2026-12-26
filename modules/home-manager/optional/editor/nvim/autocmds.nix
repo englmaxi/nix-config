@@ -34,6 +34,19 @@ _: {
           end
         '';
       }
+      {
+        event = ["VimEnter" "BufAdd" "BufDelete" "BufWipeout"];
+        callback = {
+          __raw = ''
+            function()
+              vim.schedule(function()
+                local listed_bufs = vim.fn.getbufinfo({ buflisted = 1 })
+                vim.opt.showtabline = (#listed_bufs > 1) and 2 or 1
+              end)
+            end
+          '';
+        };
+      }
     ];
   };
 }
