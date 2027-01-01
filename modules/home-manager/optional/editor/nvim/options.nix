@@ -26,6 +26,8 @@ _: {
       undofile = true;
       writebackup = false;
 
+      winborder = "rounded";
+
       mouse = "a";
       smoothscroll = true;
       mousescroll = "ver:1,hor:1";
@@ -73,6 +75,17 @@ _: {
         bg = "NONE";
       };
     };
+    extraConfigLuaPost = ''
+      vim.opt.messagesopt:append("pager:<CR>,timeout:4000")
+      require("vim._core.ui2").enable({
+        enable = true,
+        msg = {
+          targets = {
+            progress = "msg",
+          },
+        },
+      });
+    '';
     extraFiles."lua/helpers/folds.lua".text = ''
       local M = {}
 

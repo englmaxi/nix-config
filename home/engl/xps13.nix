@@ -9,7 +9,6 @@ in {
     ../../modules/home-manager/optional/browser/firefox.nix
     ../../modules/home-manager/optional/desktop/hyprland
     ../../modules/home-manager/optional/editor/nvim
-    ../../modules/home-manager/optional/editor/vscode.nix
     ../../modules/home-manager/optional/extra-gui.nix
     ../../modules/home-manager/optional/impermanence.nix
     ../../modules/home-manager/optional/megasync.nix
@@ -17,7 +16,6 @@ in {
     ../../modules/home-manager/optional/podman.nix
     ../../modules/home-manager/optional/sops.nix
     ../../modules/home-manager/optional/spotify.nix
-    # ../../modules/home-manager/optional/social/discord.nix
     ../../modules/home-manager/optional/terminal/kitty.nix
   ];
 

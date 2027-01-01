@@ -8,7 +8,7 @@
     scrcpy
     veracrypt
     vlc
-    zmk-studio
+    # zmk-studio
     zoom-us
   ];
 }

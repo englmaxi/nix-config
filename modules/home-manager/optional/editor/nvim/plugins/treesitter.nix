@@ -11,7 +11,10 @@
 
         highlight.enable = true;
         indent.enable = true;
-        folding.enable = true;
+        folding = {
+          enable = true;
+          disable = ["nix" "markdown"];
+        };
       };
       treesitter-context.enable = true;
       treesitter-textobjects.enable = true;
