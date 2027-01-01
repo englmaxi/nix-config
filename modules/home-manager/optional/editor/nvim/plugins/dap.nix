@@ -176,10 +176,30 @@ in {
           request = "launch",
           program = function()
             vim.cmd("silent! wall")
-            vim.cmd("silent make")
+
+            local ok, err = pcall(vim.cmd, "silent make")
+            if not ok then
+              vim.notify(
+                string.format("Build command failed (%s):\n%s", vim.o.makeprg, err),
+                vim.log.levels.ERROR,
+                { title = "DAP Build" }
+              )
+              return dap.ABORT
+            end
 
             if M.has_qf_errors() then
               vim.cmd("cwindow")
+              vim.notify("Build failed with compiler errors.", vim.log.levels.ERROR, { title = "DAP Build" })
+              return dap.ABORT
+            end
+
+            if vim.v.shell_error ~= 0 then
+              vim.cmd("cwindow")
+              vim.notify(
+                string.format("Build exited with code %d (check :copen).", vim.v.shell_error),
+                vim.log.levels.ERROR,
+                { title = "DAP Build" }
+              )
               return dap.ABORT
             end
 
@@ -188,6 +208,7 @@ in {
               if vim.fn.executable(exe) == 1 then
                 return exe
               end
+              vim.notify("Executable not found after build: " .. exe, vim.log.levels.WARN, { title = "DAP Build" })
             end
 
             local picked = vim.fn.input("Path to executable: ", vim.fn.getcwd() .. exe_path, "file")

@@ -19,7 +19,6 @@
     ./neogen.nix
     ./neogit.nix
     ./oil.nix
-    ./telescope.nix
     ./todo-comments.nix
     ./treesitter.nix
     ./trouble.nix

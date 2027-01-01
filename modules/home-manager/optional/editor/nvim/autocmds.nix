@@ -47,6 +47,21 @@ _: {
           '';
         };
       }
+      {
+        # workaround for invisible lualine during mini.pick
+        event = "User";
+        pattern = "MiniPickStart";
+        callback.__raw = ''
+          function()
+            require('lualine').refresh({
+              force = true,
+              place = { 'statusline' },
+              trigger = 'autocmd',
+            })
+            vim.cmd('redraw')
+          end
+        '';
+      }
     ];
   };
 }
